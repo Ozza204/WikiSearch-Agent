@@ -24,3 +24,13 @@ search_tool = SafeDuckDuckGoSearchRun(
     api_wrapper=DuckDuckGoSearchAPIWrapper(region="us-en", backend="duckduckgo"),   
     handle_tool_error=True,
 )
+
+#creating a second search tool
+wiki_search_tool =  WikipediaQueryRun(
+    name ="wiki_search",
+    description="Search Wikipedia for information",
+    api_wrapper= WikipediaAPIWrapper(top_k_results= 1, doc_content_chars_max=100),
+)
+
+#api_wrapper = WikipediaAPIWrapper()
+#wiki = WikipediaQueryRun(api_wrapper = api_wrapper)
