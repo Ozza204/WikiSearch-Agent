@@ -48,9 +48,22 @@ agent = create_tool_calling_agent(
 )
 
 agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
-query = input("What can I help you reserach? ")
-raw_response = agent_executor.invoke({"query": query})
-# print(raw_response)
+chat_history = []
 
-structured_response = parser.parse(raw_response.get("output")[0]["text"])
-print(structured_response)
+while True:
+    query = input("What can I help you research? ")
+
+    if query.strip().lower() in ("exit", "quit"):
+        break
+
+    raw_response = agent_executor.invoke({
+        "query": query,
+        "chat_history": chat_history,
+    })
+
+    answer = raw_response["output"][0]["text"]
+    structured_response = parser.parse(answer)
+    print(structured_response)
+
+    chat_history.append(("human", query))
+    chat_history.append(("ai", answer))

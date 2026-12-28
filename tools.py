@@ -29,7 +29,7 @@ search_tool = SafeDuckDuckGoSearchRun(
 wiki_search_tool =  WikipediaQueryRun(
     name ="wiki_search",
     description="Search Wikipedia for information",
-    api_wrapper= WikipediaAPIWrapper(top_k_results= 1, doc_content_chars_max=100),
+    api_wrapper= WikipediaAPIWrapper(top_k_results= 1, doc_content_chars_max=5000),
 )
 
 #api_wrapper = WikipediaAPIWrapper()
